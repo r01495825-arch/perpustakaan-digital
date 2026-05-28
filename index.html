@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DigiLibrary Modern</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:
+      linear-gradient(
+      135deg,
+      #020617,
+      #0f172a,
+      #111827,
+      #1e293b
+      );
+
+      color:white;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:linear-gradient(#38bdf8,#8b5cf6);
+      border-radius:20px;
+    }
+
+    /* HEADER */
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:999;
+      backdrop-filter:blur(12px);
+      background:rgba(2,6,23,0.7);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    nav{
+      width:90%;
+      margin:auto;
+      padding:18px 0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:800;
+
+      background:linear-gradient(
+      to right,
+      #38bdf8,
+      #8b5cf6
+      );
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      padding:120px 8%;
+      gap:50px;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-text h1{
+      font-size:70px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text span{
+      background:linear-gradient(to right,#38bdf8,#8b5cf6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-text p{
+      color:#cbd5e1;
+      line-height:2;
+      margin-bottom:30px;
+      font-size:17px;
+    }
+
+    .hero-btn{
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(45deg,#38bdf8,#8b5cf6);
+      color:white;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 25px rgba(139,92,246,0.4);
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-5px) scale(1.05);
+    }
+
+    .hero-image{
+      flex:1;
+      min-width:300px;
+      text-align:center;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:550px;
+      border-radius:30px;
+      box-shadow:0 0 50px rgba(56,189,248,0.3);
+      border:3px solid rgba(255,255,255,0.1);
+    }
+
+    /* BOOKS */
+    .books{
+      width:90%;
+      margin:auto;
+      padding-bottom:100px;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:45px;
+      margin-bottom:15px;
+    }
+
+    .title p{
+      color:#cbd5e1;
+    }
+
+    .book-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:30px;
+    }
+
+    .book-card{
+      background:rgba(255,255,255,0.08);
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.5s;
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+    }
+
+    .book-card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 30px rgba(56,189,248,0.3);
+    }
+
+    .book-card img{
+      width:100%;
+      height:330px;
+      object-fit:cover;
+    }
+
+    .book-content{
+      padding:25px;
+    }
+
+    .rating{
+      color:#facc15;
+      margin-bottom:12px;
+      font-size:18px;
+    }
+
+    .book-content h3{
+      margin-bottom:12px;
+      font-size:24px;
+    }
+
+    .book-content p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:20px;
+      font-size:14px;
+    }
+
+    .book-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:15px;
+      background:linear-gradient(45deg,#38bdf8,#8b5cf6);
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+      transition:0.4s;
+    }
+
+    .book-btn:hover{
+      transform:scale(1.03);
+    }
+
+    /* READER */
+    .reader-popup{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100vh;
+      background:rgba(0,0,0,0.92);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      z-index:9999;
+      backdrop-filter:blur(10px);
+    }
+
+    .reader-content{
+      width:100%;
+      max-width:1000px;
+      height:92vh;
+      background:#0f172a;
+      border-radius:30px;
+      padding:40px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,0.1);
+      animation:popup 0.5s ease;
+    }
+
+    .reader-content h2{
+      font-size:40px;
+      margin-bottom:20px;
+
+      background:linear-gradient(
+      to right,
+      #38bdf8,
+      #8b5cf6
+      );
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .book-text{
+      height:75vh;
+      overflow-y:auto;
+      line-height:2.2;
+      color:#dbeafe;
+      padding-right:10px;
+    }
+
+    .book-text h3{
+      margin-top:30px;
+      margin-bottom:15px;
+      color:#38bdf8;
+    }
+
+    .book-text p{
+      margin-bottom:20px;
+      font-size:16px;
+    }
+
+    .close{
+      position:absolute;
+      top:20px;
+      right:25px;
+      font-size:32px;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .close:hover{
+      transform:rotate(180deg);
+      color:#38bdf8;
+    }
+
+    /* FOOTER */
+    footer{
+      text-align:center;
+      padding:80px 20px;
+      background:#020617;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    footer h2{
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    footer p{
+      color:#94a3b8;
+      line-height:2;
+      max-width:800px;
+      margin:auto;
+    }
+
+    .footer-text{
+      margin-top:35px;
+      font-size:18px;
+      color:#38bdf8;
+      font-weight:600;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    @keyframes popup{
+      from{
+        opacity:0;
+        transform:scale(0.8);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @media(max-width:900px){
+
+      .hero-text h1{
+        font-size:50px;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero-text h1{
+        font-size:38px;
+      }
+
+      .title h2{
+        font-size:34px;
+      }
+
+      .reader-content{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+
+    <nav>
+
+      <div class="logo">
+        📚 DigiLibrary
+      </div>
+
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Buku</a></li>
+        <li><a href="#">Tentang</a></li>
+      </ul>
+
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Perpustakaan
+        <span>Digital Modern</span>
+      </h1>
+
+      <p>
+        Nikmati pengalaman membaca digital dengan tampilan futuristik,
+        elegan, dan nyaman. Temukan berbagai koleksi buku menarik,
+        cerita inspiratif, teknologi modern, dunia coding,
+        novel fantasi, hingga pengembangan diri dalam satu platform premium.
+      </p>
+
+      <button class="hero-btn">
+        Mulai Membaca
+      </button>
+
+    </div>
+
+    <div class="hero-image">
+
+      <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- BOOKS -->
+  <section class="books">
+
+    <div class="title">
+
+      <h2>
+        Koleksi Buku Pilihan
+      </h2>
+
+      <p>
+        Jelajahi buku digital modern dengan pengalaman membaca premium.
+      </p>
+
+    </div>
+
+    <div class="book-grid">
+
+      <!-- BOOK 1 -->
+      <div class="book-card">
+
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="book-content">
+
+          <div class="rating">★★★★★</div>
+
+          <h3>Teknologi Masa Depan</h3>
+
+          <p>
+            Mengenal perkembangan AI, robotika,
+            dan dunia digital modern.
+          </p>
+
+          <button
+          class="book-btn"
+          onclick="openBook(
+          'Teknologi Masa Depan',
+          `
+          <h3>Bab 1 - Awal Perkembangan Teknologi</h3>
+
+          <p>
+          Teknologi telah berkembang sangat pesat dalam beberapa dekade terakhir.
+          Dahulu manusia melakukan semuanya secara manual,
+          namun kini hampir semua pekerjaan dibantu oleh sistem digital.
+          Mulai dari komunikasi, pendidikan, kesehatan,
+          hingga hiburan semuanya berubah karena teknologi.
+          </p>
+
+          <p>
+          Internet menjadi salah satu penemuan terbesar yang menghubungkan
+          miliaran manusia di seluruh dunia.
+          Dengan adanya internet,
+          informasi dapat diperoleh dalam hitungan detik.
+          Hal inilah yang membuat perkembangan dunia semakin cepat dan modern.
+          </p>
+
+          <h3>Bab 2 - Kecerdasan Buatan</h3>
+
+          <p>
+          Artificial Intelligence atau AI mulai digunakan di berbagai bidang.
+          AI membantu manusia menganalisis data,
+          membuat keputusan,
+          bahkan menciptakan karya seni digital.
+          Teknologi ini berkembang sangat cepat
+          dan diprediksi akan menjadi bagian penting masa depan manusia.
+          </p>
+
+          <p>
+          Walaupun AI sangat canggih,
+          manusia tetap harus menggunakannya dengan bijak.
+          Teknologi harus menjadi alat yang membantu kehidupan,
+          bukan menggantikan nilai kemanusiaan.
+          </p>
+
+          <h3>Bab 3 - Masa Depan Dunia Digital</h3>
+
+          <p>
+          Di masa depan,
+          teknologi akan semakin menyatu dengan kehidupan manusia.
+          Kota pintar, mobil tanpa sopir,
+          dan rumah otomatis akan menjadi hal biasa.
+          Dunia digital akan membuka banyak peluang baru
+          bagi generasi muda yang mau belajar dan berkembang.
+          </p>
+          `
+          )"
+          >
+            Baca Sekarang
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- BOOK 2 -->
+      <div class="book-card">
+
+        <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="book-content">
+
+          <div class="rating">★★★★★</div>
+
+          <h3>Rahasia Dunia Coding</h3>
+
+          <p>
+            Belajar coding modern dari dasar
+            hingga tingkat profesional.
+          </p>
+
+          <button
+          class="book-btn"
+          onclick="openBook(
+          'Rahasia Dunia Coding',
+          `
+          <h3>Bab 1 - Mengenal Pemrograman</h3>
+
+          <p>
+          Coding adalah proses membuat instruksi
+          agar komputer dapat menjalankan tugas tertentu.
+          Bahasa pemrograman seperti HTML, CSS, dan JavaScript
+          menjadi dasar dalam pembuatan website modern.
+          </p>
+
+          <p>
+          Banyak developer sukses memulai dari hal sederhana.
+          Mereka belajar sedikit demi sedikit,
+          mencoba membuat project kecil,
+          lalu berkembang menjadi programmer profesional.
+          </p>
+
+          <h3>Bab 2 - Dunia Website Modern</h3>
+
+          <p>
+          Website modern memiliki tampilan yang interaktif,
+          animasi halus,
+          serta desain yang nyaman dilihat.
+          HTML digunakan untuk struktur,
+          CSS untuk tampilan,
+          dan JavaScript membuat website menjadi hidup.
+          </p>
+
+          <p>
+          Dengan latihan yang konsisten,
+          siapa pun dapat menjadi web developer profesional.
+          Kunci utamanya adalah terus belajar dan tidak mudah menyerah.
+          </p>
+
+          <h3>Bab 3 - Masa Depan Programmer</h3>
+
+          <p>
+          Profesi programmer menjadi salah satu pekerjaan paling dibutuhkan di era digital.
+          Banyak perusahaan mencari orang yang mampu membuat aplikasi,
+          website,
+          dan sistem modern.
+          Dunia coding membuka peluang besar untuk masa depan.
+          </p>
+          `
+          )"
+          >
+            Baca Sekarang
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- BOOK 3 -->
+      <div class="book-card">
+
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="book-content">
+
+          <div class="rating">★★★★★</div>
+
+          <h3>Desain UI/UX Modern</h3>
+
+          <p>
+            Belajar membuat tampilan aplikasi
+            yang aesthetic dan premium.
+          </p>
+
+          <button
+          class="book-btn"
+          onclick="openBook(
+          'Desain UI/UX Modern',
+          `
+          <h3>Bab 1 - Pentingnya UI Design</h3>
+
+          <p>
+          UI Design membantu aplikasi terlihat menarik dan profesional.
+          Pemilihan warna, font, dan tata letak sangat mempengaruhi kenyamanan pengguna.
+          Desain yang baik membuat pengguna betah menggunakan aplikasi.
+          </p>
+
+          <h3>Bab 2 - User Experience</h3>
+
+          <p>
+          UX atau User Experience fokus pada kenyamanan pengguna.
+          Aplikasi yang mudah digunakan akan memberikan pengalaman positif
+          dan membuat pengguna merasa puas.
+          </p>
+
+          <p>
+          Developer modern tidak hanya memikirkan fungsi aplikasi,
+          tetapi juga kenyamanan dan keindahan tampilannya.
+          </p>
+
+          <h3>Bab 3 - Tren Desain Masa Kini</h3>
+
+          <p>
+          Efek glassmorphism,
+          animasi neon,
+          dan tampilan minimalis menjadi tren populer.
+          Desain modern harus terlihat bersih,
+          elegan,
+          dan mudah dipahami.
+          </p>
+          `
+          )"
+          >
+            Baca Sekarang
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- BOOK 4 -->
+      <div class="book-card">
+
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="book-content">
+
+          <div class="rating">★★★★★</div>
+
+          <h3>Petualangan Fantasi</h3>
+
+          <p>
+            Kisah penuh misteri dan petualangan
+            di dunia magis.
+          </p>
+
+          <button
+          class="book-btn"
+          onclick="openBook(
+          'Petualangan Fantasi',
+          `
+          <h3>Bab 1 - Gerbang Dunia Baru</h3>
+
+          <p>
+          Seorang anak muda menemukan pintu misterius
+          di dalam hutan tua yang terlupakan.
+          Saat pintu itu terbuka,
+          ia masuk ke dunia penuh sihir dan makhluk aneh.
+          </p>
+
+          <p>
+          Dunia tersebut dipenuhi kastil megah,
+          naga raksasa,
+          dan hutan bercahaya yang sangat indah.
+          Namun di balik keindahan itu,
+          tersembunyi rahasia besar yang berbahaya.
+          </p>
+
+          <h3>Bab 2 - Pertarungan Cahaya</h3>
+
+          <p>
+          Sang tokoh utama bertemu para penjaga kerajaan
+          yang sedang melawan kekuatan gelap.
+          Mereka berjuang menjaga kedamaian dunia sihir
+          dari ancaman kegelapan.
+          </p>
+
+          <h3>Bab 3 - Harapan Baru</h3>
+
+          <p>
+          Setelah perjalanan panjang,
+          sang tokoh memahami bahwa keberanian dan persahabatan
+          adalah kekuatan terbesar.
+          Ia akhirnya berhasil menyelamatkan dunia magis
+          dan kembali sebagai pahlawan.
+          </p>
+          `
+          )"
+          >
+            Baca Sekarang
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- POPUP READER -->
+  <div class="reader-popup" id="readerPopup">
+
+    <div class="reader-content">
+
+      <span
+      class="close"
+      onclick="closeBook()"
+      >
+        ✖
+      </span>
+
+      <h2 id="bookTitle">
+        Judul Buku
+      </h2>
+
+      <div
+      class="book-text"
+      id="bookText"
+      >
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h2>
+      📚 Selamat Membaca
+    </h2>
+
+    <p>
+      Terima kasih telah mengunjungi DigiLibrary Modern.
+      Semoga setiap halaman yang kamu baca
+      membawa inspirasi, pengetahuan,
+      dan semangat baru untuk terus belajar.
+      Dunia buku adalah jendela menuju masa depan,
+      dan setiap cerita memiliki kekuatan untuk mengubah hidup seseorang.
+    </p>
+
+    <div class="footer-text">
+      ✨ “Membaca adalah perjalanan tanpa batas menuju dunia penuh imajinasi dan ilmu pengetahuan.” ✨
+    </div>
+
+  </footer>
+
+  <script>
+
+    function openBook(title, content){
+
+      document
+      .getElementById('readerPopup')
+      .style.display = 'flex';
+
+      document
+      .getElementById('bookTitle')
+      .innerHTML = title;
+
+      document
+      .getElementById('bookText')
+      .innerHTML = content;
+
+    }
+
+    function closeBook(){
+
+      document
+      .getElementById('readerPopup')
+      .style.display = 'none';
+
+    }
+
+  </script>
+
+</body>
+</html>
